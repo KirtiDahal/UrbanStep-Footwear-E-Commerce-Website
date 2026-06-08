@@ -1,0 +1,206 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Header Styles */
+.nav_header{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 40px;
+    /* gap: 10px; */
+    margin-bottom: 50px;
+}
+
+.nav_bar{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.nav_bar ul{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    li{
+        list-style: none;
+        a{
+            color: #212121;
+            text-decoration: none;
+        }
+        a:hover{
+            color: #49483ccb;
+        }
+    }
+}
+
+.nav_slogan{
+    width: 100%;
+    height: 60px;
+    border-bottom: 1px solid #dadada;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    p{
+        color: #212121;
+    }
+}
+
+/* Styling for the banner */
+.banner {
+    background-image: url('../images/research.jpg'); /* Background image */
+    background-size: cover; /* Cover the entire element */
+    background-position: center; /* Center the image */
+    height: 300px; /* Fixed height for the banner */
+    display: flex; /* Use Flexbox for alignment */
+    align-items: center; /* Center items vertically */
+    justify-content: center; /* Center items horizontally */
+    color: white; /* Text color */
+    text-align: center; /* Center align text */
+    background-color: antiquewhite;
+    margin: 0; /* Remove default margin */
+    font-family: Arial, sans-serif; /* Set font */
+    font-size: 30px; /* Font size for the text */
+    font-weight: bold; /* Bold text */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.847); /* Text shadow for better visibility */
+}
+
+/* Heading styling */
+h1 {
+    font-size: 2.5em; /* Font size for title */
+    margin: 0; /* Remove default margin */
+}
+
+main{
+    padding: 0 40px;
+    margin-top: -40px;
+}
+
+.container {
+    display: flex; /* Flexbox for service boxes */
+    width: 100%; /* Width of the container */
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 40px;
+}
+.container-2 {
+    display: flex; /* Flexbox for service boxes */
+    width: 100%; /* Width of the container */
+    justify-content: space-between;
+}
+.service {
+    background-color: #CFBB9A; /* Light blue background */
+    border-radius: 10px; /* Rounded corners */
+    padding: 0px; /* Padding inside each service box */
+    flex: 1; /* Flex property to allow equal width */
+    margin-right: 10px; /* Margin around each service box */
+    text-align: center; /* Center text within the box */
+    transition: background-color ease 0.3s; /* Transition for background color change */
+}
+
+.service:last-child{
+    margin-right: 0px; /* Removee margin for the last service card */
+
+}
+.box-grid {
+    font-family: Arial, sans-serif; /* Font for the entire document */
+    display: flex; /* Flexbox for aligning items */
+    justify-content: center; /* Center items horizontally */
+    align-items: center; /* Center items vertically */
+    margin-top: 20px; /* Space above the grid */
+    margin-bottom: 40px; /* Space above the grid */
+}
+
+
+/* Research Section Styles */
+.research {
+    margin-bottom: 40px;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: auto;
+    /* Placeholder for images */
+}
+
+/* Image Grid Styles */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.urban-step, .reference-home {
+    grid-column: span 3; /* Full width for each section name */
+    text-align: center;
+    margin: 20px 0;grid-column: span 3; /* Full width for each section name */
+
+}
+
+/* Similarities and improvements box style */
+.box {
+    width: 45%; /* Each box takes up 45% of the container's width */
+    border: 2px solid #333; /* Border around each box */
+    padding: 15px; /* Inner padding for the boxes */
+    background-color: #fff; /* Background color of boxes */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    border-radius: 10px; /* Rounded corners */
+}
+
+/* Footer Styles */
+footer{
+    width: 100%;
+
+    padding: 12px 40px;
+    border-top: 1px solid #dadada;
+    background-color: #F0f1f2;
+}
+
+.footer_container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.footer_logo_slogan{
+    display: flex;
+
+}
+
+
+.footer_socials{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+
+.social_icons{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.footer_right{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-direction: column;
+}

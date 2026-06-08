@@ -1,0 +1,207 @@
+/* importing Lato and Poppins font from google fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* reset css start */
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    line-height: 1.5;
+    font-family: 'Lato';
+}
+
+/* By default input and button element have their own font property set, to override it we use the font: inherit property below */
+input, button {
+    font: inherit;
+}
+
+img{
+    display: block;
+    max-width: 100%;
+}
+
+/* will make sure that the final line of text has at least two words */
+p {
+    text-wrap: pretty;
+}
+
+/* will make sure that the heading is balanced and is not breaking unevenlyyyy */
+h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+}
+
+/* reset css end */
+
+/* navigation bar css start */
+.nav_header{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 40px;
+}
+
+.nav_bar{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.nav_bar ul{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    li{
+        list-style: none;
+        a{
+            color: #212121;
+            text-decoration: none;
+        }
+        a:hover{
+            color: #5b5a5a;
+        }
+    }
+}
+
+.nav_slogan{
+    width: 100%;
+    height: 60px;
+    border-bottom: 1px solid #dadada;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    p{
+        color: #212121;
+    }
+}
+/* navigation bar css end */
+
+.container{
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+
+}
+
+
+section{
+    width: 100%;
+    height: auto;
+}
+
+
+
+.blog-section {
+    width: 100%;
+    padding: 30px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.blog-hero-image{
+    width: 48rem;
+    height: 300px;
+    border-radius: 12px;
+    img{
+        border-radius: 12px;
+        width: 100%;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        height: 400px !important;
+        object-position: 0rem -25rem;
+    }
+}
+
+.blog-content{
+    width: 48rem;
+    font-family: 'Lato';
+    font-size: 22px;
+    text-align: justify;
+}
+
+.blog-title{
+    font-family: 'Poppins';
+    text-align: center;
+    color: #222;
+    font-size: 30px;
+}
+.blog-metadata{
+    text-align: center;
+    color: #888;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+
+
+.blog-image{
+    width: 48rem;
+    border-radius: 12px;
+    img{
+        border-radius: 12px;
+        width: 100%;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    }
+    margin: 20px 0px;
+}
+
+iframe{
+    width: 48rem;
+    height: 450px;
+    border-radius: 12px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+/* footer css start */
+footer{
+    width: 100%;
+
+    padding: 12px 40px;
+    border-top: 1px solid #dadada;
+    background-color: #F0f1f2;
+}
+
+.footer_container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.footer_logo_slogan{
+    display: flex;
+
+}
+
+
+.footer_socials{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social_icons{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.footer_right{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-direction: column;
+}
+/* footer css end */

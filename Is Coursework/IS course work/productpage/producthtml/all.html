@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <link rel="stylesheet" href="../productcss/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<!--for inline styling-->
+<style> 
+    .slide-container{
+        z-index: 1;
+        height: 480px;
+        width: 1257px;
+        position: relative;
+        overflow: hidden;
+        background: #0a0404;
+    }
+
+    .slide-img{
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+        width: 100%;
+        max-width: 100%;
+        max-height: 100%;
+    }
+    .slide {
+        min-width: 100%;
+        height: 480px; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 25px;
+        color: white;
+    }
+
+/* to make both images and videos fit inside the slide without cropping */
+    .slide-media {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #ffffff; 
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+    }
+/*different css for video to fit*/    
+    .slide-video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #ffffff; 
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+    }
+    /*track the slide positin with dots*/
+    .nav-dot{
+        position: absolute;
+        position: center;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+    }
+    .dot{
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: rgba(0, 0, 0, 10);
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .dot-active, .dot.active{
+        background-color: rgb(109, 101, 101) ;
+    }
+
+    /*click arrow to either next or the previous slide*/
+    .nav-arrow{
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+        padding: 0 20px;
+    }
+    .previous, .next {
+        background-color: rgba(255, 255, 255, 0.486);
+        color: rgb(0, 0, 0);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        transition: background-color 0.3s;
+    }   
+    .previous:hover, .next:hover {
+        background-color: rgba(2, 1, 1, 0.5);
+        color: white;
+    }
+    .item img {
+        width: 65px;
+        height: 65px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-right: 15px;
+    }
+    
+    .item-details {
+        flex: 1;
+    }
+    
+    .item-details p {
+        margin: 5px 0;
+    }
+    
+    .item-remove {
+        background: #ff4081;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    .image-popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 10000;
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .image-popup-overlay.active {
+        display: flex;
+    }
+    
+    .close-popup {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: white;
+        background: none;
+        border: none;
+        font-size: 40px;
+        cursor: pointer;
+    }
+    
+    .popup-image {
+        max-width: 90%;
+        max-height: 90%;
+    }
+
+</style>
+
+<body>
+    <!--this is for the slogan at the top-->
+    <header>
+    <div class="logo">Urban Step</div>
+    <nav>
+      <ul>
+                <li><a href="../../homepage/homepagehtml/homepage.html">Home</a></li>
+                <li><a href="../../productpage/producthtml/all.html">Product</a></li>
+                <li><a href="../../researchpage/researchhtml/research.html">Research</a></li>
+                <li><a href="../../blogpage/bloghtml/blog.html">Blog</a></li>
+                <li><a href="../../aboutuspage/aboutushtml/about us.html">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+<!--creating a image slider-->
+    <div class="slide-container">
+        <div class="slide-img">
+            <div class="slide">
+                <video id="main-slide-video" class="slide-media" autoplay muted playsinline>
+                    <source src="../video/video.mp4" type="video/mp4" class="slide-video">
+                </video>
+            </div>
+             <div class="slide">
+                <img src="../image/slider-image/image1.png" alt="sliding images" class="slide-media">
+            </div>
+            <div class="slide">
+                <img src="../image/slider-image/image2.png" alt="sliding images" class="slide-media">
+            </div>
+            <div class="slide">
+                <img src="../image/slider-image/image3.png" alt="sliding images" class="slide-media">
+            </div>
+            <div class="slide">
+                <img src="../image/slider-image/image4.png" alt="sliding images" class="slide-media">
+            </div>
+        </div>
+        <div class="nav-arrow">
+            <button class="previous"><</button>
+            <button class="next">></button>
+        </div>
+        <div class="nav-dot">
+            <div class="dot-active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            
+        </div>
+    </div>
+    <div id="overlay"></div>
+    <!--to navigate the catogery-->
+    <nav class="category-nav">
+        <button id="filter-open" class="hamburger">☰</button>
+        <div class="category">
+            <ul class="category-links">
+                <li><a href="all.html#products" class="category-link" data-target="products" style="color: #b37d00; text-decoration: underline; font-size: 20px; ">All</a></li>
+                <li><a href="men.html#products" class="category-link" data-target="products">Men</a></li>
+                <li><a href="women.html#products" class="category-link" data-target="products">Women</a></li>
+                <li><a href="kids.html#products" class="category-link" data-target="products">Kid</a></li>
+            </ul>
+            <div class="extra-btn">
+                <!-- Add search bar here -->
+                <form id="search-form" style="display: flex; align-items: center; margin-right: 10px; position: relative;">
+  <input type="text" id="search-input" placeholder="Search products..." style="padding: 6px 36px 6px 12px; border-radius: 4px; border: 1px solid #ccc; font-size: 16px; position: relative;">
+  <button type="submit" id="search-btn" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; color: #888; padding: 0; height: 32px; width: 32px; display: flex; align-items: center; justify-content: center;">
+    <img src="../icons/2.png" alt="Search" style="height: 32px; width: 32px; object-fit: contain; filter: brightness(0.3);" />
+  </button>
+</form>
+                <button class="shop" id="wishlist" style="font-size: 40px; padding-right: -10px;">&#9825;</button>
+                <button class="shop" id="cart" style="font-size: 30px; background: none; border: none; padding: -10px;">
+  <img src="../icons/1.png" alt="Cart" style="height: 65px; width: 65px; object-fit: contain; vertical-align: middle; filter: brightness(0) invert(1);" />
+</button>        
+            </div> 
+        </div>
+    </nav>
+        
+
+<!--filter options-->
+
+<div id="filter-sidebar">
+  <button id="filter-close" aria-label="Close filter sidebar">&times;</button>
+
+  <h3>Price Sort</h3>
+  <label><input type="radio" name="price" value="low to high"> Low to High</label><br>
+  <label><input type="radio" name="price" value="high to low"> High to Low</label>
+
+  <h3>Size Range</h3>
+  <label>Min: <input type="number" id="size-min" min="20" max="50" placeholder="Min size"></label><br>
+  <label>Max: <input type="number" id="size-max" min="20" max="50" placeholder="Max size"></label>
+
+  <h3>Colors</h3>
+  <label><input type="checkbox" name="color" value="black"> Black</label><br>
+  <label><input type="checkbox" name="color" value="white"> White</label><br>
+  <label><input type="checkbox" name="color" value="red"> Red</label><br>
+  <label><input type="checkbox" name="color" value="blue"> Blue</label><br>
+
+  <button id="apply-filter">Apply Filters</button>
+  <button id="reset-filter">Reset Filters</button>
+</div>
+            
+        </div>
+        </div>
+    
+
+
+    <div class="product-grid" id="products"> <!--creating products-->
+         <div class="product" 
+                data-id="9000" 
+                data-name="Mountain Stride" 
+                data-price="Rs. 9000.00" 
+                data-size="39, 40, 41, 42 ,43"
+                data-color="blue, white"
+                data-img="../image/men/Real/5.png">
+                    <img src="../image/men/Real/5.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 9000.00</P>
+                        <p class="name">Mountain Stride</p> 
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button onclick="location.href='real.html'" class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>   
+                <div class="product" 
+                data-id="9400" 
+                data-name="Nike Wildhorse 10" 
+                data-price="Rs. 9400.00" 
+                data-size="32, 33, 34, 35, 36"
+                data-color="black, white, red"
+                data-img="../image/women/5.png">
+                    <img src="../image/women/5.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 9400.00</P>
+                        <p class="name">Nike Wildhorse 10</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+
+                <div class="product" 
+                data-id="5800" 
+                data-name="toddler Jordan 4 RM"
+                data-price="Rs. 5800.00" 
+                data-size="22, 23, 24"
+                data-color="black, white"
+                data-img="../image/kids/17.png">
+                    <img src="../image/Kids/17.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 5800.00</P>
+                        <p class="name">Toddler Jordan 4 RM</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+
+
+                <div class="product" 
+                data-id="5500"
+                data-name="LeBron NXXT Genisus" 
+                data-price="Rs. 5500.00" 
+                data-size="32, 33, 34"
+                data-color="black, white, red"
+                data-img="../image/women/6.png">
+                    <img src="../image/women/6.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 5500.00</P>
+                        <p class="name">LeBron NXXT Genisus</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+
+                <div class="product" 
+                data-id="8803" 
+                data-name="Jordan ADG 5"
+                data-price="Rs. 8803.00" 
+                data-size="20, 21, 24, 25, 29, 30"
+                data-color="black, white, blue"
+                data-img="../image/kids/14.png">
+                    <img src="../image/Kids/14.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 8800.00</P>
+                        <p class="name">Jordan ADG 5</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="6800" 
+                data-name="Jordan 1 retro"
+                data-price="Rs. 6800.00" 
+                data-size="21, 22, 23"
+                data-color="black, white, blue"
+                data-img="../image/kids/15.png">
+                    <img src="../image/Kids/15.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 6800.00</P>
+                        <p class="name">Jordan 1 retro</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="9001" 
+                data-name="Air Force 1 shadow" 
+                data-price="Rs. 9000.00" 
+                data-size="31, 32, 33, 34, 35"
+                data-color="white"
+                data-img="../image/women/10.png">
+                    <img src="../image/women/10.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 9000.00</P>
+                        <p class="name">Air Force 1 shadow</p> 
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>   
+
+                <div class="product" 
+                data-id="8601" 
+                data-name="Nike Air Max 1'87 Textile" 
+                data-price="Rs. 8600.00" 
+                data-size="32, 33, 34"
+                data-color="white, red"
+                data-img="../image/women/11.png">
+                    <img src="../image/women/11.png" alt="shoe" height="185px" class="image">
+                        <P class="price" >Rs. 8600.00</P>
+                        <p class="name" >Nike Air Max 1'87 Textile</p>
+                            <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+
+                <div class="product" 
+                data-id="8600" 
+                data-name="New Balance PE" 
+                data-price="Rs. 8600.00" 
+                data-size="40, 41, 42, 43, 44"
+                data-color="black, white"
+                data-img="../image/men/10.png">
+                    <img src="../image/men/10.png" alt="shoe" height="185px" class="image">
+                        <P class="price" >Rs. 8600.00</P>
+                        <p class="name" >New Balance PE</p>
+                            <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                 <div class="product" 
+                data-id="5001"
+                data-name="PUMA CAVEN"
+                data-price="Rs. 5000.00" 
+                data-size="40, 41, 42, 43, 44"
+                data-color="black, white, red"
+                data-img="../image/men/14.png">
+                    <img src="../image/men/14.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 5000.00</P>
+                        <p class="name">PUMA CAVEN </p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="8001" 
+                data-name="Jordan #Retro"
+                data-price="Rs. 8000.00" 
+                data-size="24,25,27,28,30,32,40,42"
+                data-color="black, white, blue"
+                data-img="../image/kids/10.png">
+                    <img src="../image/Kids/10.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 8000.00</P>
+                        <p class="name">Jordan Retro</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="9700" 
+                data-name="Jordan 6Rings"
+                data-price="Rs. 9700.00" 
+                data-size="20, 21, 22, 23, 24, 25"
+                data-color="black, white, blue"
+                data-img="../image/kids/11.png">
+                    <img src="../image/Kids/11.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 9700.00</P>
+                        <p class="name">Jordan 6Rings</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                        <div class="product" 
+                data-id="7700" 
+                data-name="Nike ACG Moc Premium" 
+                data-price="Rs. 7700.00" 
+                data-size="31, 32, 33, 34"
+                data-color="red, white"
+                data-img="../image/women/16.png">
+                    <img src="../image/women/16.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 7700.00</P>
+                        <p class="name">Nike ACG Moc Premium</p>    
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="3600" 
+                data-name="Tree Breezer" 
+                data-price="Rs. 3600.00" 
+                data-size="31, 32, 33"
+                data-color="black, white"
+                data-img="../image/women/20.png">
+                    <img src="../image/women/20.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 3600.00</P>
+                        <p class="name">Tree Breezer</p> 
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div> 
+                <div class="product" 
+                data-id="8607" 
+                data-name="G10 L806 SEA GREEN" 
+                data-price="Rs. 8600.00" 
+                data-size="31, 32, 33"
+                data-color="GREEN"
+                data-img="../image/women/21.png">
+                    <img src="../image/women/21.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 86600.00</P>
+                        <p class="name">G10 L806 SEA GREEN</p> 
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div> 
+
+                <div class="product" 
+                data-id="4500" 
+                data-name=""
+                data-price="Rs. 4500.00" 
+                data-size="20, 21"
+                data-color="black"
+                data-img="../image/women/17.png">
+                    <img src="../image/women/17.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 4500.00</P>
+                        <p class="name">BOWKNOT SOFT SOLE</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" ></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="8800" 
+                data-name="COURT BOROUGH LOW" 
+                data-price="Rs. 8800.00" 
+                data-size="42, 43, 44"
+                data-color="blue, white"
+                data-img="../image/men/15.png">
+                    <img src="../image/men/15.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 8800.00</P>
+                        <p class="name">COURT BOROUGH LOW</p>
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="9800" 
+                data-name="adidas Forum 84 High"
+                data-price="Rs. 9800.00" 
+                data-size="42, 43, 44"
+                data-color="blue, white"
+                data-img="../image/men/16.png">
+                    <img src="../image/men/16.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 9800.00</P>
+                        <p class="name">Adidas Forum 84 High</p>
+
+
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="9200" 
+                data-name="ADIDAS Trae Unlimited"
+                data-price="Rs. 9200.00" 
+                data-size="42, 43, 44"
+                data-color="black"
+                data-img="../image/men/17.png">
+                    <img src="../image/men/17.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 9200.00</P>
+                        <p class="name">ADIDAS Trae Unlimited</p>
+
+
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button>
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+                <div class="product" 
+                data-id="9801" 
+                data-name="new balance 550 sl"
+                data-price="Rs. 9800.00" 
+                data-size="40, 41"
+                data-color="black"
+                data-img="../image/men/9.png">
+                    <img src="../image/men/9.png" alt="shoe" height="185px" class="image">
+                        <P class="price">Rs. 9800.00</P>
+                        <p class="name">New Balance 550 SL</p>
+
+
+                        <div class="interract">
+                            <button class="wishlist-btn">&#9825; </button>
+                            <button class="buynow">Buy now</button> 
+                            <button class="cart-btn"><img src="../icons/1.png" alt="Cart" style="height: 60px; width: 60px; object-fit: contain; vertical-align: middle;" /></button>
+                        </div>
+                </div>
+               
+    </div>
+
+
+    
+    
+     <div class="wishlist-page">
+        <div class="page-header">
+            <h2>wishlist</h2>
+            <button class="close-page" id="close-wishlist">&times;</button>
+        </div>
+        <div class="item-list" id="wishlist-item">
+        <div class="empty-msg">Your wishlist is empty.</div>
+    </div>
+    </div>
+
+
+    
+            <div class="cart-page">
+        <div class="page-header">
+            <h2>Shopping cart</h2>
+            <button class="close-page" id="close-cart">&times;</button>
+        </div>
+        <div class="item-list" id="cart-item">
+        <div class="empty-msg">Your cart is empty.</div>
+    </div>
+    </div>
+<div class="overlay"></div>
+
+
+
+
+
+
+
+<footer style="padding:40px 20px; font-family:sans-serif;">
+    <div style="display: flex; justify-content: center; align-items: center; font-size: 15px; gap: 10px;">
+        <img src="../icons/8.png" alt="card icon">Online Payment <br> payment method</div>
+        <br>
+        <div style="display: flex; justify-content: center; align-items: center;">
+            <img src="../icons/10.png" alt="wallet icon"> 100% Secure payment
+        </div>
+<hr>
+
+    </div>
+  <div style="max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between;">
+
+ <!--left sides-->
+    <div style="flex:1; min-width:200px; margin-bottom:20px;">
+      <h2 style="color:black;">Urban Step</h2>
+      <p>Step into style. <hr> <br> Good shoe takes you good place <br> step into style with our wide range <br>of collection where style meets affordability and comfort</p>
+    </div>
+
+    <!-- Shop Links -->
+    <div style="flex:1; min-width:200px; margin-bottom:20px;">
+      <h3 style="color:black;">Shop</h3>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="all.html" style="color:black; text-decoration:none;">All products</a></li>
+        <li><a href="men.html" style="color:black; text-decoration:none;">Men's shoe</a></li>
+        <li><a href="women.html" style="color:black; text-decoration:none;">Women's shoe</a></li>
+        <li><a href="kids.html" style="color:black; text-decoration:none;">Kid's shoe</a></li>
+      </ul>
+    </div>
+
+    <!-- Support Links -->
+    <div style="flex:1; min-width:200px; margin-bottom:20px;">
+      <h3 style="color:black;">Support</h3>
+      <ul style="list-style:none; padding:0;">
+        <li><a href="../../aboutuspage/aboutushtml/about us.html" style="color:black; text-decoration:none;">Contact Us</a></li>
+        <li><a href="" style="color:black; text-decoration:none;">Shipping</a></li>
+        <li><a href="" style="color:black; text-decoration:none;">Returns</a></li>
+        <li><a href="" style="color:black; text-decoration:none;">FAQ</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div style="flex:1; min-width:200px; margin-bottom:20px;">
+      <h3 style="color:black;">Subscribe</h3>
+      <p>Get updates on new styles and exclusive offers.</p>
+      <form>
+        <input type="email" placeholder="Your email" style="padding:8px; width:100%; margin-bottom:10px;">
+        <button type="submit" style="padding:8px 16px; background:white; border:none; color:black;">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div style="text-align:center; margin-top:30px; font-size:14px; color:#888;">
+    &copy; 2025 Urban Step. All rights reserved.
+  </div>
+</footer>
+
+<!-- Scroll to Top Button -->
+<button id="scrollToTopBtn" title="Go to top">&#8679;</button>
+
+
+
+
+
+
+    <script  src="../productjs/product.js"> </script> 
+    <script>
+            
+        //js for the image slider
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.getElementsByClassName('slide-img')[0];
+            const slides = Array.from(document.getElementsByClassName('slide'));
+            const dots = Array.from(document.getElementsByClassName('dot'));
+            const prevBtn = document.getElementsByClassName('previous')[0];
+            const nextBtn = document.getElementsByClassName('next')[0];
+            const overlay = document.getElementById('overlay');
+            const video = document.getElementById('main-slide-video');
+
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+            
+            // Auto slide interval
+            let autoSlideInterval = setInterval(nextSlide, 5000);
+            
+            // Update slider position
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+                
+                // Update active dot
+                dots.forEach((dot, index) => {
+                    dot.classList.remove('active');
+                    if (index === currentIndex){
+                        dot.classList.add('active');
+                    }
+                });
+                
+                // Reset auto slide timer
+                clearInterval(autoSlideInterval);
+                autoSlideInterval = setInterval(nextSlide, 5000);
+            }
+            
+            // Go to next slide
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateSlider();
+            }
+            
+            // Go to previous slide
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            }
+            
+            // Event listeners for navigation buttons
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Event listeners for dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateSlider();
+                });
+            });
+            
+            // Stop auto sliding when hovering over the slider
+            slider.addEventListener('mouseenter', () => {
+                clearInterval(autoSlideInterval);
+            });
+            
+             // Resume auto sliding when mouse leaves the slider
+             slider.addEventListener('mouseleave', () => {
+                autoSlideInterval = setInterval(nextSlide, 5000);
+            });
+
+            if (video) {
+                video.addEventListener('ended', function() {
+                    video.pause();
+                    video.currentTime = video.duration; // stay at end
+                });
+            }
+            updateSlider();
+        });
+
+
+        // Smooth scroll to products if #products in URL
+        document.addEventListener('DOMContentLoaded', function() {
+            // ...existing code...
+            if (window.location.hash === "#products") {
+                setTimeout(function() {
+                    var productsSection = document.getElementById('products');
+                    if (productsSection) {
+                        productsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                }, 200); // Delay to ensure page is rendered
+            }
+        });
+    </script>
+</body>
+</html>
